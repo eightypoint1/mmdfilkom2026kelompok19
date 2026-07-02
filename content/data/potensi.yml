@@ -1,0 +1,31 @@
+items:
+  - judul: "Kebun Jeruk Tulungrejo"
+    kategori: "Pertanian"
+    deskripsi: >-
+      Lahan perkebunan jeruk yang menjadi salah satu komoditas unggulan warga
+      Dusun Tulungrejo, dipanen beberapa kali dalam setahun. (data menyusul)
+    foto: "/uploads/placeholder-potensi-1.jpg"
+  - judul: "Kelompok Tani Sidodadi Makmur"
+    kategori: "Pertanian"
+    deskripsi: >-
+      Kelompok tani yang mengelola sawah dan palawija di Dusun Sidodadi,
+      aktif dalam program penyuluhan pertanian desa. (data menyusul)
+    foto: "/uploads/placeholder-potensi-2.jpg"
+  - judul: "UMKM Keripik Singkong Bu Sri"
+    kategori: "UMKM"
+    deskripsi: >-
+      Usaha rumahan produksi keripik singkong khas Tulungrejo yang dipasarkan
+      hingga ke luar kecamatan. (data menyusul)
+    foto: "/uploads/placeholder-potensi-3.jpg"
+  - judul: "Sentra Anyaman Bambu"
+    kategori: "UMKM"
+    deskripsi: >-
+      Kerajinan anyaman bambu buatan warga, meliputi tampah, besek, dan
+      kerajinan rumah tangga lainnya. (data menyusul)
+    foto: "/uploads/placeholder-potensi-4.jpg"
+  - judul: "Wisata Alam Sumber Sidodadi"
+    kategori: "Pariwisata"
+    deskripsi: >-
+      Mata air alami yang dikembangkan sebagai area wisata dan edukasi
+      lingkungan bagi warga dan pengunjung. (data menyusul)
+    foto: "/uploads/placeholder-potensi-5.jpg"
