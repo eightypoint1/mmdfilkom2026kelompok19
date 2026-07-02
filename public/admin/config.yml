@@ -1,0 +1,101 @@
+# LOCAL DEVELOPMENT/TESTING PHASE:
+# local_backend + decap-server lets the whole team and the demo run with zero
+# cloud accounts. The git-gateway backend below stays configured but inert;
+# it becomes active only when the site is deployed in the hosting phase.
+local_backend: true
+
+backend:
+  name: git-gateway
+  branch: main
+
+locale: id
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: berita
+    label: "Berita & Kegiatan"
+    folder: "content/berita"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: date, label: Tanggal, widget: datetime, format: "YYYY-MM-DD" }
+      - { name: author, label: Penulis, widget: string, default: "Pemerintah Desa Tulungrejo" }
+      - { name: kategori, label: Kategori, widget: select,
+          options: [Kegiatan, Pengumuman, Potensi, Pembangunan, Lainnya] }
+      - { name: thumbnail, label: "Gambar Utama", widget: image, required: false }
+      - { name: ringkasan, label: Ringkasan, widget: text }
+      - { name: body, label: Isi Berita, widget: markdown }
+
+  - name: halaman
+    label: "Halaman Statis"
+    files:
+      - { name: profil, label: "Profil Desa", file: "content/halaman/profil.md",
+          fields: [ { name: title, label: Judul, widget: string },
+                    { name: body, label: Isi, widget: markdown } ] }
+      - { name: visi_misi, label: "Visi & Misi", file: "content/halaman/visi-misi.md",
+          fields: [ { name: title, label: Judul, widget: string },
+                    { name: body, label: Isi, widget: markdown } ] }
+
+  - name: data
+    label: "Data Desa"
+    files:
+      - name: pengaturan
+        label: "Pengaturan Situs"
+        file: "content/data/pengaturan.yml"
+        fields:
+          - { name: nama_desa, label: "Nama Desa", widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: site_url, label: "URL Situs (diisi saat hosting)", widget: string, required: false }
+          - { name: hero_foto, label: "Foto Hero", widget: image }
+          - { name: sambutan_kades, label: "Sambutan Kepala Desa", widget: text }
+          - { name: nama_kades, label: "Nama Kepala Desa", widget: string }
+          - { name: foto_kades, label: "Foto Kepala Desa", widget: image, required: false }
+          - { name: alamat, label: Alamat, widget: text }
+          - { name: jam_layanan, label: "Jam Pelayanan", widget: string }
+          - { name: telepon, label: "Telepon/WA", widget: string, required: false }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: instagram, label: "URL Instagram", widget: string, required: false }
+          - { name: tiktok, label: "URL TikTok", widget: string, required: false }
+          - { name: maps_embed, label: "URL Embed Google Maps", widget: string }
+      - name: statistik
+        label: "Statistik Desa"
+        file: "content/data/statistik.yml"
+        fields:
+          - { name: penduduk, label: "Jumlah Penduduk", widget: number }
+          - { name: dusun, label: "Jumlah Dusun", widget: number, default: 2 }
+          - { name: rt, label: "Jumlah RT", widget: number }
+          - { name: rw, label: "Jumlah RW", widget: number }
+          - { name: luas, label: "Luas Wilayah (ha)", widget: string }
+      - name: perangkat
+        label: "Perangkat Desa"
+        file: "content/data/perangkat.yml"
+        fields:
+          - name: pemerintah
+            label: "Pemerintah Desa"
+            widget: list
+            fields:
+              - { name: nama, label: Nama, widget: string }
+              - { name: jabatan, label: Jabatan, widget: string }
+              - { name: foto, label: Foto, widget: image, required: false }
+          - name: lembaga
+            label: "Lembaga Desa (BPD, PKK, dll)"
+            widget: list
+            fields:
+              - { name: lembaga, label: "Nama Lembaga", widget: string }
+              - { name: nama, label: "Nama Ketua/Anggota", widget: string }
+              - { name: jabatan, label: Jabatan, widget: string }
+      - name: potensi
+        label: "Potensi Desa"
+        file: "content/data/potensi.yml"
+        fields:
+          - name: items
+            label: "Daftar Potensi"
+            widget: list
+            fields:
+              - { name: judul, label: Judul, widget: string }
+              - { name: kategori, label: Kategori, widget: select,
+                  options: [Pertanian, UMKM, Pariwisata] }
+              - { name: deskripsi, label: Deskripsi, widget: text }
+              - { name: foto, label: Foto, widget: image, required: false }

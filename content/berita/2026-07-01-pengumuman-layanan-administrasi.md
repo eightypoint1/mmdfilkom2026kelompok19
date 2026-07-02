@@ -3,7 +3,7 @@ title: "Pengumuman Jam Layanan Administrasi Kantor Desa"
 date: 2026-07-01
 author: "Pemerintah Desa Tulungrejo"
 kategori: "Pengumuman"
-thumbnail: "/uploads/placeholder-berita-3.jpg"
+thumbnail: "/uploads/placeholder.svg"
 ringkasan: "Kantor Desa Tulungrejo mengumumkan penyesuaian jam layanan administrasi bagi warga."
 ---
 

@@ -3,7 +3,7 @@ title: "Musyawarah Desa Bahas Rencana Kerja Pembangunan"
 date: 2026-06-01
 author: "Pemerintah Desa Tulungrejo"
 kategori: "Kegiatan"
-thumbnail: "/uploads/placeholder-berita-1.jpg"
+thumbnail: "/uploads/placeholder.svg"
 ringkasan: "Musyawarah Desa (Musdes) digelar untuk membahas rencana kerja pembangunan tahun mendatang bersama perangkat desa dan tokoh masyarakat."
 ---
 

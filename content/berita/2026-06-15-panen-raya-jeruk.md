@@ -3,7 +3,7 @@ title: "Panen Raya Jeruk Tandai Musim Panen di Dusun Tulungrejo"
 date: 2026-06-15
 author: "Pemerintah Desa Tulungrejo"
 kategori: "Potensi"
-thumbnail: "/uploads/placeholder-berita-2.jpg"
+thumbnail: "/uploads/placeholder.svg"
 ringkasan: "Petani Dusun Tulungrejo merayakan panen raya jeruk yang menjadi salah satu komoditas unggulan desa."
 ---
 
