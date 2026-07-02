@@ -20,7 +20,10 @@ module.exports = {
       maxWidth: {
         container: '72rem',
       },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+      },
     },
   },
-  plugins: [],
+  plugins: [require('@tailwindcss/typography')],
 };
