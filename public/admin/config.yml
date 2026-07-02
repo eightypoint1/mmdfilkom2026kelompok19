@@ -46,6 +46,8 @@ collections:
         file: "content/data/pengaturan.yml"
         fields:
           - { name: nama_desa, label: "Nama Desa", widget: string }
+          - { name: kecamatan, label: Kecamatan, widget: string }
+          - { name: kabupaten, label: Kabupaten, widget: string }
           - { name: tagline, label: Tagline, widget: string }
           - { name: site_url, label: "URL Situs (diisi saat hosting)", widget: string, required: false }
           - { name: hero_foto, label: "Foto Hero", widget: image }

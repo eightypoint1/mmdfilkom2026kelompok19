@@ -33,9 +33,20 @@ describe('getAllPosts', () => {
 
   it('defaults author to "Pemerintah Desa Tulungrejo" when omitted', async () => {
     const posts = await getAllPosts();
-    expect(
-      posts.every((p) => typeof p.author === 'string' && p.author.length > 0)
-    ).toBe(true);
+    const post = posts.find((p) => p.slug === '2026-05-01-contoh-berita-data-menyusul');
+    expect(post.author).toBe('Pemerintah Desa Tulungrejo');
+  });
+
+  it('defaults thumbnail to null when omitted', async () => {
+    const posts = await getAllPosts();
+    const post = posts.find((p) => p.slug === '2026-05-01-contoh-berita-data-menyusul');
+    expect(post.thumbnail).toBeNull();
+  });
+
+  it('normalizes a quoted string date the same as an unquoted YAML date', async () => {
+    const posts = await getAllPosts();
+    const post = posts.find((p) => p.slug === '2026-05-01-contoh-berita-data-menyusul');
+    expect(post.date).toBe('2026-05-01');
   });
 
   it('does not include the markdown body in the list view', async () => {
@@ -63,6 +74,13 @@ describe('getPostBySlug', () => {
   it('returns null for a slug that does not exist', async () => {
     const post = await getPostBySlug('slug-yang-tidak-ada');
     expect(post).toBeNull();
+  });
+
+  it('defaults author, thumbnail, and normalizes date when frontmatter omits them', async () => {
+    const post = await getPostBySlug('2026-05-01-contoh-berita-data-menyusul');
+    expect(post.author).toBe('Pemerintah Desa Tulungrejo');
+    expect(post.thumbnail).toBeNull();
+    expect(post.date).toBe('2026-05-01');
   });
 });
 

@@ -32,12 +32,18 @@ export default async function BerandaPage() {
       <section className="mx-auto max-w-container px-4 py-10">
         <div className="flex flex-col items-center gap-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:flex-row">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-instansi-blue/10">
-            <Image
-              src={pengaturan.foto_kades}
-              alt={pengaturan.nama_kades}
-              fill
-              className="object-cover"
-            />
+            {pengaturan.foto_kades ? (
+              <Image
+                src={pengaturan.foto_kades}
+                alt={pengaturan.nama_kades}
+                fill
+                className="object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-xl font-semibold text-instansi-blue">
+                {pengaturan.nama_kades?.trim()?.charAt(0)?.toUpperCase() || '?'}
+              </div>
+            )}
           </div>
           <div>
             <p className="text-sm text-gray-600">{pengaturan.sambutan_kades}</p>

@@ -17,7 +17,7 @@ export function generateMetadata() {
       default: `${pengaturan.nama_desa} — ${pengaturan.tagline}`,
       template: `%s — ${pengaturan.nama_desa}`,
     },
-    description: `Situs resmi ${pengaturan.nama_desa}, Kecamatan Wates, Kabupaten Blitar.`,
+    description: `Situs resmi ${pengaturan.nama_desa}, ${pengaturan.kecamatan}, ${pengaturan.kabupaten}.`,
   };
 }
 
@@ -27,7 +27,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="id" className={plusJakartaSans.variable}>
       <body className="flex min-h-screen flex-col font-sans">
-        <Header namaDesa={pengaturan.nama_desa} />
+        <Header
+          namaDesa={pengaturan.nama_desa}
+          kecamatan={pengaturan.kecamatan}
+          kabupaten={pengaturan.kabupaten}
+        />
         <main className="flex-1">{children}</main>
         <Footer pengaturan={pengaturan} />
       </body>

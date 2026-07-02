@@ -13,9 +13,9 @@ const NAV_LINKS = [
 ];
 
 /**
- * @param {{ namaDesa: string }} props
+ * @param {{ namaDesa: string, kecamatan: string, kabupaten: string }} props
  */
-export default function Header({ namaDesa }) {
+export default function Header({ namaDesa, kecamatan, kabupaten }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -33,7 +33,7 @@ export default function Header({ namaDesa }) {
               Pemerintah {namaDesa}
             </p>
             <p className="truncate text-xs text-white/80 sm:text-sm">
-              Kecamatan Wates, Kabupaten Blitar
+              {kecamatan}, {kabupaten}
             </p>
           </div>
         </div>
