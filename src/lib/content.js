@@ -3,7 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
-import yaml from 'js-yaml';
+import { load as loadYaml } from 'js-yaml';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const BERITA_DIR = path.join(CONTENT_DIR, 'berita');
@@ -115,5 +115,5 @@ export async function getPage(name) {
 export function getData(name) {
   const fullPath = path.join(DATA_DIR, `${name}.yml`);
   const fileContents = fs.readFileSync(fullPath, 'utf8');
-  return yaml.load(fileContents);
+  return loadYaml(fileContents);
 }
