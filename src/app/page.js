@@ -30,7 +30,7 @@ export default async function BerandaPage() {
       </section>
 
       <section className="mx-auto max-w-container px-4 py-10">
-        <div className="flex flex-col items-center gap-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:flex-row">
+        <div className="flex flex-col items-center gap-6 border border-t-2 border-gray-300 border-t-instansi-blue bg-white p-6 sm:flex-row">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-instansi-blue/10">
             {pengaturan.foto_kades ? (
               <Image

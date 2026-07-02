@@ -1,10 +1,10 @@
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Open_Sans } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getData } from '@/lib/content';
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const openSans = Open_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
   const pengaturan = getData('pengaturan');
 
   return (
-    <html lang="id" className={plusJakartaSans.variable}>
+    <html lang="id" className={openSans.variable}>
       <body className="flex min-h-screen flex-col font-sans">
         <Header
           namaDesa={pengaturan.nama_desa}

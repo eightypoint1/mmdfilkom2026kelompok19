@@ -15,7 +15,7 @@ export default function StatistikGrid({ statistik }) {
       {items.map((item) => (
         <div
           key={item.label}
-          className="rounded-lg border border-gray-200 bg-white p-4 text-center shadow-sm"
+          className="border border-t-2 border-gray-300 border-t-instansi-blue bg-white p-4 text-center"
         >
           <dd className="text-2xl font-bold text-instansi-blue">{item.value}</dd>
           <dt className="mt-1 text-xs text-gray-600">{item.label}</dt>

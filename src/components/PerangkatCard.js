@@ -7,7 +7,7 @@ export default function PerangkatCard({ nama, jabatan, foto }) {
   const initial = nama?.trim()?.charAt(0)?.toUpperCase() || '?';
 
   return (
-    <div className="flex flex-col items-center rounded-lg border border-gray-200 bg-white p-4 text-center shadow-sm">
+    <div className="flex flex-col items-center border border-gray-300 bg-white p-4 text-center">
       <div className="relative h-20 w-20 overflow-hidden rounded-full bg-instansi-blue/10">
         {foto ? (
           <Image src={foto} alt={nama} fill className="object-cover" />

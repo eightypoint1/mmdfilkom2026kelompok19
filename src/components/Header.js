@@ -39,7 +39,11 @@ export default function Header({ namaDesa, kecamatan, kabupaten }) {
         </div>
       </div>
 
-      <div className="h-1 w-full bg-gradient-to-r from-instansi-merah via-white to-instansi-merah" />
+      <div className="flex h-1.5 w-full" aria-hidden="true">
+        <div className="flex-1 bg-instansi-merah" />
+        <div className="flex-1 bg-white" />
+        <div className="flex-1 bg-instansi-merah" />
+      </div>
 
       <nav className="border-b border-gray-200 bg-white" aria-label="Navigasi utama">
         <div className="mx-auto flex max-w-container items-center justify-between px-4 py-2">

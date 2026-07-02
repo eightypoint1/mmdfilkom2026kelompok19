@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import ArticleCard from '@/components/ArticleCard';
+import { getKategoriStyle } from '@/lib/kategori';
 
 const KATEGORI_LIST = ['Semua', 'Kegiatan', 'Pengumuman', 'Potensi', 'Pembangunan', 'Lainnya'];
 
@@ -17,21 +18,25 @@ export default function BeritaList({ posts }) {
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter kategori berita">
-        {KATEGORI_LIST.map((k) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => setKategori(k)}
-            aria-pressed={kategori === k}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
-              kategori === k
-                ? 'border-instansi-blue bg-instansi-blue text-white'
-                : 'border-gray-300 text-gray-700 hover:border-instansi-blue hover:text-instansi-blue'
-            }`}
-          >
-            {k}
-          </button>
-        ))}
+        {KATEGORI_LIST.map((k) => {
+          const isActive = kategori === k;
+          const style = k === 'Semua' ? { tag: 'bg-instansi-blue text-white' } : getKategoriStyle(k);
+          return (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setKategori(k)}
+              aria-pressed={isActive}
+              className={`border px-4 py-1.5 text-sm font-medium ${
+                isActive
+                  ? `border-transparent ${style.tag}`
+                  : 'border-gray-400 text-gray-700 hover:border-instansi-blue hover:text-instansi-blue'
+              }`}
+            >
+              {k}
+            </button>
+          );
+        })}
       </div>
 
       {filtered.length === 0 ? (
