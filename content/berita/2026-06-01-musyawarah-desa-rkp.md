@@ -20,6 +20,4 @@ dari perbaikan infrastruktur jalan hingga peningkatan fasilitas umum.
 Kegiatan ini merupakan salah satu wujud komitmen pemerintah desa dalam
 melibatkan masyarakat secara langsung dalam proses perencanaan pembangunan.
 
-
-
-![apa gitu](/uploads/placeholder.svg "apa gitu")
+![apa gitu](/uploads/twibbon-it-fest-2026-9bf1f1a5-3616-4cbd-8c81-8d0ecb1c2fb7.jpg "apa gitu")
