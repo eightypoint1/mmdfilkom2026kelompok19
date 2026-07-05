@@ -1,5 +1,4 @@
-import { getPage, getData } from '@/lib/content';
-import StatistikGrid from '@/components/StatistikGrid';
+import { getPage } from '@/lib/content';
 import Breadcrumb from '@/components/Breadcrumb';
 
 export const metadata = {
@@ -9,7 +8,6 @@ export const metadata = {
 export default async function ProfilPage() {
   const profil = await getPage('profil');
   const visiMisi = await getPage('visi-misi');
-  const statistik = getData('statistik');
 
   return (
     <>
@@ -26,9 +24,6 @@ export default async function ProfilPage() {
           className="prose prose-sm mt-6 max-w-none prose-headings:text-instansi-blue sm:prose-base"
           dangerouslySetInnerHTML={{ __html: visiMisi.contentHtml }}
         />
-
-        <h2 className="mt-12 mb-4 text-2xl font-bold text-gray-900">Statistik Desa</h2>
-        <StatistikGrid statistik={statistik} />
       </div>
     </>
   );

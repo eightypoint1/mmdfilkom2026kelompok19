@@ -2,11 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getData, getAllPosts } from '@/lib/content';
 import ArticleCard from '@/components/ArticleCard';
-import StatistikGrid from '@/components/StatistikGrid';
 
 export default async function BerandaPage() {
   const pengaturan = getData('pengaturan');
-  const statistik = getData('statistik');
   const posts = await getAllPosts();
   const beritaTerbaru = posts.slice(0, 3);
 
@@ -50,11 +48,6 @@ export default async function BerandaPage() {
             <p className="text-xs text-gray-500">Kepala Desa {pengaturan.nama_desa}</p>
           </div>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-container px-4 py-6">
-        <h2 className="mb-4 text-xl font-bold text-gray-900">Statistik Desa</h2>
-        <StatistikGrid statistik={statistik} />
       </section>
 
       <section className="mx-auto max-w-container px-4 py-10">
