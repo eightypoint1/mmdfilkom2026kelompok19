@@ -10,6 +10,27 @@ export default function Footer({ pengaturan }) {
         <p className="text-sm font-semibold">Pemerintah {pengaturan.nama_desa}</p>
         <p className="mt-1 text-sm text-white/80">{pengaturan.alamat}</p>
 
+        <dl className="mt-3 space-y-1 text-sm text-white/80">
+          {pengaturan.jam_layanan && (
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="font-medium text-white/60">Jam Pelayanan:</dt>
+              <dd>{pengaturan.jam_layanan}</dd>
+            </div>
+          )}
+          {pengaturan.telepon && (
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="font-medium text-white/60">Telepon / WA:</dt>
+              <dd>{pengaturan.telepon}</dd>
+            </div>
+          )}
+          {pengaturan.email && (
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="font-medium text-white/60">Email:</dt>
+              <dd>{pengaturan.email}</dd>
+            </div>
+          )}
+        </dl>
+
         <div className="mt-4 flex gap-4 text-sm">
           {pengaturan.instagram && (
             <a

@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { href: '/profil/', label: 'Profil' },
   { href: '/pemerintahan/', label: 'Pemerintahan' },
   { href: '/berita/', label: 'Berita' },
-  { href: '/kontak/', label: 'Kontak' },
 ];
 
 /**

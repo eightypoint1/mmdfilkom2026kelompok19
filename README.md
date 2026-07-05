@@ -142,11 +142,12 @@ login lewat undangan Netlify Identity setelah fase hosting selesai).
 3. **Penting khusus untuk URL Instagram/TikTok**: isi dengan tautan lengkap
    dan valid, contoh `https://instagram.com/namaakun` — jangan menambahkan
    catatan seperti "(data menyusul)" di dalam field ini, karena field ini
-   langsung dipakai sebagai tautan di halaman Kontak dan akan rusak jika
-   diisi teks tambahan. Untuk field teks biasa (Alamat, Telepon, Email),
-   catatan seperti itu aman digunakan sebagai penanda data sementara.
-4. Klik **"Publish"** — perubahan tampil di halaman **Kontak** dan footer
-   semua halaman.
+   langsung dipakai sebagai tautan di footer dan akan rusak jika diisi teks
+   tambahan. Untuk field teks biasa (Alamat, Telepon, Email), catatan seperti
+   itu aman digunakan sebagai penanda data sementara.
+4. Klik **"Publish"** — Alamat, Jam Pelayanan, Telepon/WA, Email, Instagram,
+   dan TikTok tampil di **footer** semua halaman, sedangkan **Peta Lokasi**
+   (URL Embed Google Maps) tampil di halaman **Beranda**.
 
 ### Catatan Umum
 

@@ -70,6 +70,19 @@ export default async function BerandaPage() {
           ))}
         </div>
       </section>
+
+      <section className="mx-auto max-w-container px-4 py-10">
+        <h2 className="mb-4 text-xl font-bold text-gray-900">Lokasi Kantor Desa</h2>
+        <div className="aspect-video w-full overflow-hidden border border-gray-300">
+          <iframe
+            src={pengaturan.maps_embed}
+            title="Peta Lokasi Kantor Desa"
+            className="h-full w-full"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </section>
     </>
   );
 }
