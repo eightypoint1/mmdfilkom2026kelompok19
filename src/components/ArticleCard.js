@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getKategoriStyle } from '@/lib/kategori';
+import { formatTanggal } from '@/lib/tanggal';
 
 /**
  * @param {{ post: import('@/lib/content').PostSummary }} props
@@ -36,7 +37,7 @@ export default function ArticleCard({ post }) {
         </h3>
         <p className="line-clamp-2 flex-1 text-sm text-gray-600">{post.ringkasan}</p>
         <p className="text-xs text-gray-500">
-          {post.date} · {post.author}
+          {formatTanggal(post.date)} · {post.author}
         </p>
       </div>
     </article>

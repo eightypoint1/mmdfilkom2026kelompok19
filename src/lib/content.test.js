@@ -28,6 +28,8 @@ beforeAll(() => {
       '',
       'Isi fixture.',
       '',
+      '![Foto kegiatan](/uploads/placeholder.svg)',
+      '',
     ].join('\n')
   );
 });
@@ -111,6 +113,13 @@ describe('getPostBySlug', () => {
     expect(post.author).toBe('Pemerintah Desa Tulungrejo');
     expect(post.thumbnail).toBeNull();
     expect(post.date).toBe('2099-01-01');
+  });
+
+  it('adds lazy-loading attributes to inline body images', async () => {
+    const post = await getPostBySlug(OMITTED_FIELDS_SLUG);
+    expect(post.contentHtml).toEqual(
+      expect.stringContaining('<img loading="lazy" decoding="async"')
+    );
   });
 });
 

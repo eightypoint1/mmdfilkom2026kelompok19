@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllPostSlugs, getAllPosts, getPostBySlug } from '@/lib/content';
+import { formatTanggal } from '@/lib/tanggal';
 import Breadcrumb from '@/components/Breadcrumb';
 
 export function generateStaticParams() {
@@ -36,7 +37,7 @@ export default async function BeritaDetailPage({ params }) {
 
         <h1 className="mt-4 text-3xl font-bold text-gray-900">{post.title}</h1>
         <p className="mt-2 text-sm text-gray-500">
-          {post.date} · {post.author} · {post.kategori}
+          {formatTanggal(post.date)} · {post.author} · {post.kategori}
         </p>
 
         {post.thumbnail && (
@@ -50,16 +51,22 @@ export default async function BeritaDetailPage({ params }) {
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
 
-        <nav className="mt-12 flex justify-between border-t border-gray-200 pt-6 text-sm">
+        <nav className="mt-12 flex justify-between gap-4 border-t border-gray-200 pt-6 text-sm">
           {prevPost ? (
-            <Link href={`/berita/${prevPost.slug}/`} className="text-instansi-blue hover:underline">
+            <Link
+              href={`/berita/${prevPost.slug}/`}
+              className="line-clamp-1 text-instansi-blue hover:underline"
+            >
               ← {prevPost.title}
             </Link>
           ) : (
             <span />
           )}
           {nextPost && (
-            <Link href={`/berita/${nextPost.slug}/`} className="text-instansi-blue hover:underline">
+            <Link
+              href={`/berita/${nextPost.slug}/`}
+              className="line-clamp-1 text-right text-instansi-blue hover:underline"
+            >
               {nextPost.title} →
             </Link>
           )}

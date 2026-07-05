@@ -13,6 +13,16 @@ const DATA_DIR = path.join(CONTENT_DIR, 'data');
 const DEFAULT_AUTHOR = 'Pemerintah Desa Tulungrejo';
 
 /**
+ * Adds lazy-loading attributes to inline <img> tags in rendered markdown,
+ * per the performance floor (article images must lazy-load on slow connections).
+ * @param {string} html
+ * @returns {string}
+ */
+function lazyLoadImages(html) {
+  return html.replace(/<img /g, '<img loading="lazy" decoding="async" ');
+}
+
+/**
  * @typedef {Object} PostSummary
  * @property {string} slug
  * @property {string} title
@@ -84,7 +94,7 @@ export async function getPostBySlug(slug) {
     kategori: data.kategori,
     thumbnail: data.thumbnail || null,
     ringkasan: data.ringkasan,
-    contentHtml: processed.toString(),
+    contentHtml: lazyLoadImages(processed.toString()),
   };
 }
 
@@ -103,7 +113,7 @@ export async function getPage(name) {
 
   return {
     title: data.title,
-    contentHtml: processed.toString(),
+    contentHtml: lazyLoadImages(processed.toString()),
   };
 }
 
