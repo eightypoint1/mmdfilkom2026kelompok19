@@ -61,15 +61,6 @@ collections:
           - { name: instagram, label: "URL Instagram", widget: string, required: false }
           - { name: tiktok, label: "URL TikTok", widget: string, required: false }
           - { name: maps_embed, label: "URL Embed Google Maps", widget: string }
-      - name: statistik
-        label: "Statistik Desa"
-        file: "content/data/statistik.yml"
-        fields:
-          - { name: penduduk, label: "Jumlah Penduduk", widget: number }
-          - { name: dusun, label: "Jumlah Dusun", widget: number, default: 2 }
-          - { name: rt, label: "Jumlah RT", widget: number }
-          - { name: rw, label: "Jumlah RW", widget: number }
-          - { name: luas, label: "Luas Wilayah (ha)", widget: string }
       - name: perangkat
         label: "Perangkat Desa"
         file: "content/data/perangkat.yml"

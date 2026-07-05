@@ -135,12 +135,6 @@ describe('getData', () => {
     expect(data).toHaveProperty('alamat');
   });
 
-  it('parses statistik.yml with numeric fields', () => {
-    const data = getData('statistik');
-    expect(typeof data.penduduk).toBe('number');
-    expect(data.dusun).toBe(2);
-  });
-
   it('parses perangkat.yml with pemerintah and lembaga lists', () => {
     const data = getData('perangkat');
     expect(Array.isArray(data.pemerintah)).toBe(true);

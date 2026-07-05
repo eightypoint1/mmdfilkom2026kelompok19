@@ -79,7 +79,7 @@ Semua konten yang dapat diedit berada di `/content`:
 
 - `content/berita/` — artikel berita (satu file `.md` per artikel)
 - `content/halaman/` — halaman statis (Profil, Visi & Misi)
-- `content/data/` — data terstruktur dalam YAML (pengaturan situs, statistik,
+- `content/data/` — data terstruktur dalam YAML (pengaturan situs,
   perangkat desa)
 
 Model konten ini dicerminkan persis di `public/admin/config.yml` (konfigurasi
@@ -113,19 +113,11 @@ login lewat undangan Netlify Identity setelah fase hosting selesai).
 ### Skenario 2: Mengubah Profil Desa atau Visi & Misi
 
 1. Klik koleksi **"Halaman Statis"**.
-2. Pilih **"Profil Desa"** (sejarah, letak geografis, batas wilayah) atau
-   **"Visi & Misi"**.
+2. Pilih **"Profil Desa"** (letak geografis) atau **"Visi & Misi"**.
 3. Edit judul dan isi lewat editor markdown.
 4. Klik **"Publish"** — perubahan tampil di halaman **Profil**.
 
-### Skenario 3: Memperbarui Statistik Desa
-
-1. Klik koleksi **"Data Desa"** → **"Statistik Desa"**.
-2. Perbarui angka: Jumlah Penduduk, Jumlah Dusun, Jumlah RT, Jumlah RW, Luas
-   Wilayah.
-3. Klik **"Publish"** — angka baru otomatis tampil di Beranda dan halaman Profil.
-
-### Skenario 4: Mengubah Struktur Perangkat Desa
+### Skenario 3: Mengubah Struktur Perangkat Desa
 
 1. Klik koleksi **"Data Desa"** → **"Perangkat Desa"**.
 2. Pada daftar **"Pemerintah Desa"**, tambah/ubah/hapus entri (Nama, Jabatan,
@@ -134,7 +126,7 @@ login lewat undangan Netlify Identity setelah fase hosting selesai).
    lembaga.
 4. Klik **"Publish"** — halaman **Pemerintahan** langsung diperbarui.
 
-### Skenario 5: Mengubah Info Kontak dan Media Sosial
+### Skenario 4: Mengubah Info Kontak dan Media Sosial
 
 1. Klik koleksi **"Data Desa"** → **"Pengaturan Situs"**.
 2. Perbarui field yang diperlukan: Alamat, Jam Pelayanan, Telepon/WA, Email,
