@@ -2,16 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getData, getAllPosts } from '@/lib/content';
 import ArticleCard from '@/components/ArticleCard';
-import PotensiCard from '@/components/PotensiCard';
 import StatistikGrid from '@/components/StatistikGrid';
 
 export default async function BerandaPage() {
   const pengaturan = getData('pengaturan');
   const statistik = getData('statistik');
-  const potensi = getData('potensi');
   const posts = await getAllPosts();
   const beritaTerbaru = posts.slice(0, 3);
-  const potensiHighlight = potensi.items.slice(0, 3);
 
   return (
     <>
@@ -70,20 +67,6 @@ export default async function BerandaPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {beritaTerbaru.map((post) => (
             <ArticleCard key={post.slug} post={post} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-container px-4 py-10">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-900">Potensi Desa</h2>
-          <Link href="/potensi/" className="text-sm font-medium text-instansi-blue hover:underline">
-            Lihat semua
-          </Link>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {potensiHighlight.map((item) => (
-            <PotensiCard key={item.judul} {...item} />
           ))}
         </div>
       </section>

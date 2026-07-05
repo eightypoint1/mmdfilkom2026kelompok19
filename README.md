@@ -80,7 +80,7 @@ Semua konten yang dapat diedit berada di `/content`:
 - `content/berita/` — artikel berita (satu file `.md` per artikel)
 - `content/halaman/` — halaman statis (Profil, Visi & Misi)
 - `content/data/` — data terstruktur dalam YAML (pengaturan situs, statistik,
-  perangkat desa, potensi desa)
+  perangkat desa)
 
 Model konten ini dicerminkan persis di `public/admin/config.yml` (konfigurasi
 Decap CMS) dan `src/lib/content.js` (loader). Jika model konten berubah, kedua
@@ -134,15 +134,7 @@ login lewat undangan Netlify Identity setelah fase hosting selesai).
    lembaga.
 4. Klik **"Publish"** — halaman **Pemerintahan** langsung diperbarui.
 
-### Skenario 5: Menambah Potensi Desa (Pertanian, UMKM, Pariwisata)
-
-1. Klik koleksi **"Data Desa"** → **"Potensi Desa"**.
-2. Tambah item baru di daftar **"Daftar Potensi"**: Judul, Kategori (pilih
-   Pertanian, UMKM, atau Pariwisata), Deskripsi, Foto opsional.
-3. Klik **"Publish"** — item baru tampil di halaman **Potensi** (dikelompokkan
-   per kategori) dan bisa masuk ke 3 highlight di Beranda.
-
-### Skenario 6: Mengubah Info Kontak dan Media Sosial
+### Skenario 5: Mengubah Info Kontak dan Media Sosial
 
 1. Klik koleksi **"Data Desa"** → **"Pengaturan Situs"**.
 2. Perbarui field yang diperlukan: Alamat, Jam Pelayanan, Telepon/WA, Email,

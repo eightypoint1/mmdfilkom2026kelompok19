@@ -117,11 +117,4 @@ describe('getData', () => {
     expect(Array.isArray(data.lembaga)).toBe(true);
     expect(data.pemerintah[0]).toHaveProperty('jabatan');
   });
-
-  it('parses potensi.yml with an items list grouped by kategori', () => {
-    const data = getData('potensi');
-    expect(Array.isArray(data.items)).toBe(true);
-    const kategoris = new Set(data.items.map((i) => i.kategori));
-    expect(kategoris.has('Pertanian')).toBe(true);
-  });
 });
