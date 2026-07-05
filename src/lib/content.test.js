@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import {
   getAllPosts,
   getPostBySlug,
@@ -5,6 +7,34 @@ import {
   getPage,
   getData,
 } from './content';
+
+const OMITTED_FIELDS_SLUG = '2099-01-01-test-fixture-omitted-fields';
+const OMITTED_FIELDS_PATH = path.join(
+  process.cwd(),
+  'content/berita',
+  `${OMITTED_FIELDS_SLUG}.md`
+);
+
+beforeAll(() => {
+  fs.writeFileSync(
+    OMITTED_FIELDS_PATH,
+    [
+      '---',
+      'title: "Fixture Uji Field Opsional"',
+      'date: "2099-01-01"',
+      'kategori: Lainnya',
+      'ringkasan: "Fixture untuk menguji default author/thumbnail dan normalisasi tanggal."',
+      '---',
+      '',
+      'Isi fixture.',
+      '',
+    ].join('\n')
+  );
+});
+
+afterAll(() => {
+  fs.unlinkSync(OMITTED_FIELDS_PATH);
+});
 
 describe('getAllPosts', () => {
   it('returns all seeded berita posts', async () => {
@@ -33,20 +63,20 @@ describe('getAllPosts', () => {
 
   it('defaults author to "Pemerintah Desa Tulungrejo" when omitted', async () => {
     const posts = await getAllPosts();
-    const post = posts.find((p) => p.slug === '2026-05-01-contoh-berita-data-menyusul');
+    const post = posts.find((p) => p.slug === OMITTED_FIELDS_SLUG);
     expect(post.author).toBe('Pemerintah Desa Tulungrejo');
   });
 
   it('defaults thumbnail to null when omitted', async () => {
     const posts = await getAllPosts();
-    const post = posts.find((p) => p.slug === '2026-05-01-contoh-berita-data-menyusul');
+    const post = posts.find((p) => p.slug === OMITTED_FIELDS_SLUG);
     expect(post.thumbnail).toBeNull();
   });
 
   it('normalizes a quoted string date the same as an unquoted YAML date', async () => {
     const posts = await getAllPosts();
-    const post = posts.find((p) => p.slug === '2026-05-01-contoh-berita-data-menyusul');
-    expect(post.date).toBe('2026-05-01');
+    const post = posts.find((p) => p.slug === OMITTED_FIELDS_SLUG);
+    expect(post.date).toBe('2099-01-01');
   });
 
   it('does not include the markdown body in the list view', async () => {
@@ -77,10 +107,10 @@ describe('getPostBySlug', () => {
   });
 
   it('defaults author, thumbnail, and normalizes date when frontmatter omits them', async () => {
-    const post = await getPostBySlug('2026-05-01-contoh-berita-data-menyusul');
+    const post = await getPostBySlug(OMITTED_FIELDS_SLUG);
     expect(post.author).toBe('Pemerintah Desa Tulungrejo');
     expect(post.thumbnail).toBeNull();
-    expect(post.date).toBe('2026-05-01');
+    expect(post.date).toBe('2099-01-01');
   });
 });
 
