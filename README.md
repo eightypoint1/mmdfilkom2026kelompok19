@@ -7,6 +7,33 @@ Dibangun dengan Next.js 14 (App Router, static export), Tailwind CSS, dan
 Decap CMS untuk pengelolaan konten berbasis Git. Lihat [CLAUDE.md](./CLAUDE.md)
 untuk spesifikasi lengkap proyek.
 
+## CMS: Decap CMS + DecapBridge
+
+Branch ini menggunakan **Decap CMS** dengan autentikasi **DecapBridge**
+(https://decapbridge.com) — layanan hosted pengganti kombinasi Netlify
+Identity + Git Gateway yang **sudah deprecated dan bukan lagi opsi**. Dengan
+DecapBridge, editor login memakai **email + password** dan **tidak perlu punya
+akun GitHub** sama sekali. Target hosting produksi: **Cloudflare Pages**.
+
+- **Uji lokal** (tidak butuh DecapBridge sama sekali):
+  1. Terminal 1: `npm run dev`
+  2. Terminal 2: `npx decap-server`
+  3. Buka `http://localhost:3000/admin` — langsung masuk **tanpa login**
+     (mode `local_backend`), berfungsi di browser apa pun.
+- **Setup produksi:**
+  1. ✅ Situs sudah terdaftar di dashboard **decapbridge.com** — site ID asli
+     sudah terpasang di endpoint PKCE (`auth_endpoint`/`auth_token_endpoint`)
+     di `public/admin/config.yml`.
+  2. Beri DecapBridge sebuah GitHub token dengan akses ke repo ini (via
+     dashboard, jika belum).
+  3. Saat deploy ke Cloudflare Pages: hapus `local_backend: true` dari config.
+  4. Undang para editor lewat email dari dashboard DecapBridge.
+
+> **Catatan locale:** `locale: id` di `config.yml` tidak berpengaruh — paket
+> `decap-cms-locales` (v3.7.0) tidak menyertakan bahasa Indonesia, sehingga UI
+> admin tampil dalam bahasa Inggris. Label field tetap bahasa Indonesia karena
+> didefinisikan sendiri di config.
+
 ## Prasyarat
 
 - Node.js 18+ dan npm
@@ -92,7 +119,7 @@ Panduan ini untuk perangkat desa / tim jurnalistik yang mengelola konten
 melalui `/admin` — tidak perlu menyentuh kode atau git sama sekali. Semua
 langkah di bawah menganggap Anda sudah membuka `/admin` dan berhasil masuk
 (lokal: langsung masuk tanpa login selama `decap-server` berjalan; produksi:
-login lewat undangan Netlify Identity setelah fase hosting selesai).
+login email+password lewat undangan DecapBridge setelah fase hosting selesai).
 
 ### Skenario 1: Menerbitkan Berita atau Pengumuman Baru
 
@@ -146,7 +173,8 @@ login lewat undangan Netlify Identity setelah fase hosting selesai).
 - Setiap **"Publish"** di `/admin` membuat commit git baru berisi perubahan
   konten. Di lokal, jalankan `npm run build` untuk melihat hasilnya di build
   statis (lihat "Alur uji end-to-end" di atas). Di produksi (setelah fase
-  hosting), Netlify akan otomatis membangun ulang situs setiap ada commit baru.
+  hosting), Cloudflare Pages akan otomatis membangun ulang situs setiap ada
+  commit baru.
 - Field bertipe gambar (foto) bersifat opsional di sebagian besar tempat —
   jika dikosongkan, situs menampilkan avatar inisial nama atau kotak
   placeholder, bukan error.
@@ -163,8 +191,9 @@ lengkap, kontak, dan foto. Tim perangkat desa perlu menggantinya melalui
 Fase ini secara sengaja **tidak** mencakup hal-hal berikut, karena akan
 dikerjakan pada fase hosting terpisah:
 
-- Setup akun dan proyek Netlify
-- Konfigurasi Git Gateway dan Netlify Identity (autentikasi CMS produksi)
+- Setup akun dan proyek Cloudflare Pages
+- Registrasi situs di DecapBridge (autentikasi CMS produksi — lihat langkah
+  di bagian "CMS: Decap CMS + DecapBridge" di atas)
 - Pengaturan DNS domain `.desa.id`
 - Menghapus `local_backend: true` dari `public/admin/config.yml`
 - Mengisi `site_url` di `content/data/pengaturan.yml` dengan domain final
